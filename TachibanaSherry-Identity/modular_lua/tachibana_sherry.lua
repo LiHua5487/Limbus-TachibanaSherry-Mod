@@ -648,7 +648,7 @@ function sherry_hanna_round_start()
     if allies == nil then return end
     for _, ally in ipairs(allies) do
         if getid(ally) == HANNA_ID then
-            aggro(ally, 5, "this", 0)
+            aggro(ally, 500, "this", 0)
             return
         end
     end
