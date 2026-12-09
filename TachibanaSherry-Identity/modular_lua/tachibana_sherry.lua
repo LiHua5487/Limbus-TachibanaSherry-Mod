@@ -42,6 +42,8 @@ local D_HANNA_COVER_USED = 6115
 local D_HANNA_REVENGE_USED = 6116
 local D_APPEARANCE = 6117 -- 0=needs sync, 1=witch, 2=normal
 local D_FIRST_WITCH_VOICE_PENDING = 6118
+local D_SP_LAST = 6119
+local D_SP_READY = 6120
 
 local function clamp(value, minimum, maximum)
     if value < minimum then return minimum end
@@ -107,6 +109,16 @@ local function current_might()
     return MIGHT
 end
 
+local function sync_might_form()
+    if is_witchized() then return end
+    local mm_potency = stack(SELF, MONSTROUS_MIGHT)
+    local mm_count = count(SELF, MONSTROUS_MIGHT)
+    if mm_potency > 0 or mm_count > 0 then
+        buff(SELF, MONSTROUS_MIGHT, -mm_potency, -mm_count, 0)
+        buff(SELF, MIGHT, mm_potency, mm_count, 0)
+    end
+end
+
 local function gain_factor(amount)
     if amount > 0 then buff(SELF, WITCH_FACTOR, amount, 0, 0) end
 end
@@ -170,6 +182,16 @@ local function clear_stagger()
     breakrecover(SELF)
 end
 
+local function sync_sp_loss()
+    local current = getsp(SELF)
+    if data(D_SP_READY) == 1 and data(D_SUPPRESS_MP_FACTOR) == 0 then
+        local lost = data(D_SP_LAST) - current
+        if lost > 0 then gain_factor(lost) end
+    end
+    setdata(SELF, D_SP_LAST, current)
+    setdata(SELF, D_SP_READY, 1)
+end
+
 local function first_witchization()
     if data(D_WITCHIZED) == 1 then return end
     setdata(SELF, D_WITCHIZED, 1)
@@ -177,7 +199,11 @@ local function first_witchization()
     local current_sp = getsp(SELF)
     if current_sp > -20 then
         setdata(SELF, D_SUPPRESS_MP_FACTOR, 1)
+        setdata(SELF, D_SP_LAST, current_sp)
         healsp(SELF, -20 - current_sp)
+        setdata(SELF, D_SUPPRESS_MP_FACTOR, 0)
+        setdata(SELF, D_SP_LAST, getsp(SELF))
+        setdata(SELF, D_SP_READY, 1)
     end
 
     clear_stagger()
@@ -211,7 +237,12 @@ local function lose_sp(amount)
     local actual = amount
     local current_sp = getsp(SELF)
     if current_sp - actual < -40 then actual = current_sp + 40 end
-    if actual > 0 then healsp(SELF, -actual) end
+    if actual > 0 then
+        setdata(SELF, D_SP_LAST, current_sp)
+        setdata(SELF, D_SP_READY, 1)
+        healsp(SELF, -actual)
+        sync_sp_loss()
+    end
 end
 
 local function fixed_damage(target, amount)
@@ -273,7 +304,13 @@ function sherry_encounter_start()
     setdata(SELF, D_S3_EXCISION_USED, 0)
     setdata(SELF, D_HANNA_COVER_USED, 0)
     setdata(SELF, D_HANNA_REVENGE_USED, 0)
+    setdata(SELF, D_SP_LAST, getsp(SELF))
+    setdata(SELF, D_SP_READY, 1)
     setimmortal(1)
+end
+
+function sherry_after_change_sanity()
+    sync_sp_loss()
 end
 
 function sherry_on_hit()
@@ -294,10 +331,12 @@ function sherry_round_start()
     setdata(SELF, D_S1_NEXT_PARALYSIS, 0)
     setdata(SELF, D_S2_NEXT_VULNERABLE, 0)
     setdata(SELF, D_COUNTER_FORCE_FIELD, 0)
+    sync_sp_loss()
 
     local entering_from_first_stagger = data(D_WITCHIZED) == 0
         and data(D_WAS_STAGGERED) == 1
     if should_enter_witchization() then enter_witchization() end
+    sync_might_form()
     set_sherry_appearance(is_witchized(), false)
 
     if entering_from_first_stagger
@@ -321,8 +360,11 @@ function sherry_round_start()
             buff(SELF, "Endurance", power, 0, 0)
         end
 
-        local offense = clamp(math.floor(stack(SELF, WITCH_FACTOR) / 15), 0, 4)
-        if offense > 0 then buff(SELF, "AttackUp", offense, 0, 0) end
+        local has_monstrous_might = stack(SELF, MONSTROUS_MIGHT) > 0 or count(SELF, MONSTROUS_MIGHT) > 0
+        if has_monstrous_might then
+            local offense = clamp(math.floor(stack(SELF, WITCH_FACTOR) / 15), 0, 4)
+            if offense > 0 then buff(SELF, "AttackUp", offense, 0, 0) end
+        end
     end
 
     if data(D_FATAL_TRIGGERED) == 0 or stack(SELF, PAIN_INHIBITION) > 0 then
@@ -333,6 +375,7 @@ function sherry_round_start()
 end
 
 function sherry_after_slots()
+    sync_might_form()
     local witchization = stack(SELF, WITCHIZATION)
     set_sherry_appearance(witchization > 0, false)
     if witchization > 0 then
@@ -359,6 +402,9 @@ function sherry_after_slots()
         skillslotreplace("All", WITCH_S2_INDISCRIMINATE, NORMAL_S2)
         skillslotreplace("All", WITCH_S3, NORMAL_S3)
         skillslotreplace("All", WITCH_S3_INDISCRIMINATE, NORMAL_S3)
+    end
+    if sherrysyncdefense ~= nil then
+        if pcall ~= nil then pcall(sherrysyncdefense) else sherrysyncdefense() end
     end
     refresh_slot_visuals()
     if data(D_FIRST_WITCH_VOICE_PENDING) == 1 then
@@ -389,6 +435,7 @@ end
 
 function sherry_before_use()
     setdata(SELF, D_SKILL_CONSUMED, 0)
+    sync_might_form()
 
     local id = skill_id()
     local witchization = stack(SELF, WITCHIZATION)
@@ -451,7 +498,6 @@ function sherry_skill_use()
         final(clamp(math.floor(stack(SELF, WITCH_FACTOR) / 20), 0, 3))
         base(clamp(stack(SELF, MONSTROUS_MIGHT), 0, 5))
         gain_might(0, 8)
-        lose_sp(5)
         buff(SELF, "Paralysis", 3, 0, 0)
     elseif is_witch_s2(id) then
         final(clamp(math.floor(stack(SELF, WITCH_FACTOR) / 20), 0, 3))
@@ -485,47 +531,8 @@ function sherry_skill_use()
     end
 end
 
-function sherry_fake_power()
-    local id = skill_id()
-    local factor = math.max(stack(SELF, WITCH_FACTOR), 0)
-    base(0)
-    scale(0)
-    final(0)
-
-    if id == NORMAL_S1 or id == NORMAL_S2 then
-        base(clamp(math.floor(factor / 20), 0, 2))
-        scale(clamp(stack(SELF, MIGHT), 0, 2))
-    elseif is_normal_s3(id) then
-        local spent = preview_might_spend(MIGHT, false)
-        local factor_power = clamp(math.floor(factor / 15), 0, 3)
-        local spend_power = clamp(math.floor(spent / 5), 0, 2)
-        base(factor_power + spend_power)
-        scale(clamp(preview_might_potency(MIGHT, spent), 0, 3))
-    elseif id == NORMAL_COUNTER then
-        local spent = preview_might_spend(MIGHT, true)
-        base(clamp(preview_might_potency(MIGHT, spent), 0, 3))
-        if spent == 10 then scale(1) end
-    elseif id == WITCH_S1 or id == WITCH_S1_INDISCRIMINATE then
-        base(clamp(stack(SELF, MONSTROUS_MIGHT), 0, 5))
-        final(clamp(math.floor(factor / 20), 0, 3))
-    elseif id == WITCH_S2 or id == WITCH_S2_INDISCRIMINATE then
-        base(clamp(stack(SELF, MONSTROUS_MIGHT), 0, 6))
-        final(clamp(math.floor(factor / 20), 0, 3))
-    elseif id == WITCH_S3
-        or id == WITCH_S3_INDISCRIMINATE
-        or id == WITCH_COUNTER_S3 then
-        local spent = preview_might_spend(MONSTROUS_MIGHT, false)
-        local spend_power = clamp(math.floor(spent / 5), 0, 2)
-        local might_power = clamp(preview_might_potency(MONSTROUS_MIGHT, spent), 0, 10)
-        base(spend_power + might_power)
-        final(clamp(math.floor(factor / 20), 0, 4))
-    elseif id == WITCH_COUNTER then
-        local spent = preview_might_spend(MONSTROUS_MIGHT, true)
-        local spend_power = spent == 10 and 3 or 0
-        local might_power = clamp(preview_might_potency(MONSTROUS_MIGHT, spent), 0, 5)
-        base(spend_power + might_power)
-    end
-end
+-- 已迁移至插件侧原生 C# 补丁（SherryExpectedPower.cs），此处仅保留空桩防止旧引用报错。
+function sherry_fake_power() end
 
 function sherry_end_skill() end
 
@@ -537,15 +544,6 @@ function sherry_voice_skill_start()
         play_sherry_voice("SherryPlayVoiceNormalS2")
     elseif id == NORMAL_COUNTER then
         play_sherry_voice("SherryPlayVoiceNormalCounter")
-    end
-end
-
-function sherry_voice_final_coin()
-    local id = skill_id()
-    if id == WITCH_S3 or id == WITCH_S3_INDISCRIMINATE or id == WITCH_COUNTER_S3 then
-        play_sherry_voice("SherryPlayVoiceWitchS3Final")
-    elseif id == WITCH_COUNTER then
-        play_sherry_voice("SherryPlayVoiceWitchCounterFinal")
     end
 end
 
@@ -650,7 +648,7 @@ function sherry_hanna_round_start()
     if allies == nil then return end
     for _, ally in ipairs(allies) do
         if getid(ally) == HANNA_ID then
-            aggro(ally, 500, "this", 0)
+            aggro(ally, 5, "this", 0)
             return
         end
     end
@@ -670,6 +668,3 @@ function sherry_fixed_20()
     fixed_damage(TARGET, 20)
 end
 
-function sherry_fixed_30()
-    fixed_damage(TARGET, 30)
-end

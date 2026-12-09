@@ -19,6 +19,24 @@
       "canBeDuplicated": false
     },
     {
+      "id": "Rebuttal",
+      "iconId": "Rebuttal",
+      "buffClass": "NonvolatileBuff",
+      "buffType": "Negative",
+      "maxStack": 5,
+      "canBeDespelled": true,
+      "list": [
+        {
+          "ability": "LoseStackOnRoundEnd",
+          "value": 1
+        }
+      ],
+      "categoryKeywordList": [],
+      "canBeDuplicated": false,
+      "destroyableOnRetreat": true,
+      "destroyableOnDie": true
+    },
+    {
       "id": "Witchization-TachibanaSherry",
       "iconId": "Witchization-TachibanaSherry",
       "buffClass": "NonvolatileBuff",
@@ -110,24 +128,6 @@
       "destroyableOnDie": false,
       "list": [],
       "categoryKeywordList": []
-    },
-    {
-      "id": "Rebuttal",
-      "iconId": "Rebuttal",
-      "buffClass": "NonvolatileBuff",
-      "buffType": "Negative",
-      "maxStack": 5,
-      "canBeDespelled": true,
-      "list": [
-        {
-          "ability": "LoseStackOnRoundEnd",
-          "value": 1
-        }
-      ],
-      "categoryKeywordList": [],
-      "canBeDuplicated": false,
-      "destroyableOnRetreat": true,
-      "destroyableOnDie": true
     }
   ]
 }

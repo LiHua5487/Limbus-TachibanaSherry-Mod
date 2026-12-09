@@ -4,7 +4,9 @@
       "id": 97601001,
       "attributeStockCondition": [],
       "requireIDList": [
+        "Modular/TIMING:EncounterStart/sherryaudio()",
         "Modular/TIMING:EncounterStart/LUA:tachibana_sherry/LUAMAIN:sherry_encounter_start",
+        "Modular/TIMING:AfterChangeSanity/LUA:tachibana_sherry/LUAMAIN:sherry_after_change_sanity",
         "Modular/TIMING:OnSucceedAttack/LUA:tachibana_sherry/LUAMAIN:sherry_on_hit",
         "Modular/TIMING:EnemyKill/LUA:tachibana_sherry/LUAMAIN:sherry_on_kill",
         "Modular/TIMING:OnBreak/LUA:tachibana_sherry/LUAMAIN:sherry_on_break",
