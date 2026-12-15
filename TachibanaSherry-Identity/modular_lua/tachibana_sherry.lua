@@ -72,12 +72,7 @@ local function skill_id()
 end
 
 local function play_sherry_voice(stat)
-    if playcustomsound == nil then return end
-    if pcall ~= nil then
-        pcall(playcustomsound, stat, 100)
-    else
-        playcustomsound(stat, 100)
-    end
+    sherryaudio(stat)
 end
 
 local function is_witchized()
@@ -276,7 +271,7 @@ local function is_witch_s3_attack(id)
 end
 
 local function witch_s3_target(witchization)
-    if witchization >= 90 then
+    if witchization >= 100 then
         return WITCH_S3_INDISCRIMINATE
     end
     return WITCH_S3
@@ -289,7 +284,8 @@ end
 
 function sherry_encounter_start()
     setdata(SELF, D_WITCHIZED, 0)
-    setdata(SELF, D_APPEARANCE, 0)
+    -- 初始入场即常态外观，避免第 1 回合无意义重调一次 appearance()
+    setdata(SELF, D_APPEARANCE, 2)
     setdata(SELF, D_FIRST_WITCH_VOICE_PENDING, 0)
     setdata(SELF, D_CONSUMED_CHARGE, 0)
     setdata(SELF, D_WAS_STAGGERED, 0)
@@ -354,16 +350,10 @@ function sherry_round_start()
     if is_witchized() then
         local witchization = stack(SELF, WITCHIZATION)
         lose_sp(clamp(math.floor(witchization / 5), 0, 10))
-        local power = clamp(math.floor(witchization / 10), 0, 3)
+        local power = clamp(math.floor(witchization / 20), 0, 2)
         if power > 0 then
             buff(SELF, "Enhancement", power, 0, 0)
             buff(SELF, "Endurance", power, 0, 0)
-        end
-
-        local has_monstrous_might = stack(SELF, MONSTROUS_MIGHT) > 0 or count(SELF, MONSTROUS_MIGHT) > 0
-        if has_monstrous_might then
-            local offense = clamp(math.floor(stack(SELF, WITCH_FACTOR) / 15), 0, 4)
-            if offense > 0 then buff(SELF, "AttackUp", offense, 0, 0) end
         end
     end
 
@@ -371,6 +361,12 @@ function sherry_round_start()
         setimmortal(1)
     else
         setimmortal(0)
+    end
+end
+
+local function replace_slot_if_diff(from_id, to_id)
+    if from_id ~= to_id then
+        skillslotreplace("All", from_id, to_id)
     end
 end
 
@@ -382,26 +378,26 @@ function sherry_after_slots()
         local s1 = WITCH_S1
         local s2 = WITCH_S2
         local s3 = witch_s3_target(witchization)
-        if witchization >= 90 then
+        if witchization >= 100 then
             s1 = WITCH_S1_INDISCRIMINATE
             s2 = WITCH_S2_INDISCRIMINATE
         end
-        skillslotreplace("All", NORMAL_S1, s1)
-        skillslotreplace("All", WITCH_S1, s1)
-        skillslotreplace("All", WITCH_S1_INDISCRIMINATE, s1)
-        skillslotreplace("All", NORMAL_S2, s2)
-        skillslotreplace("All", WITCH_S2, s2)
-        skillslotreplace("All", WITCH_S2_INDISCRIMINATE, s2)
-        skillslotreplace("All", NORMAL_S3, s3)
-        skillslotreplace("All", WITCH_S3, s3)
-        skillslotreplace("All", WITCH_S3_INDISCRIMINATE, s3)
+        replace_slot_if_diff(NORMAL_S1, s1)
+        replace_slot_if_diff(WITCH_S1, s1)
+        replace_slot_if_diff(WITCH_S1_INDISCRIMINATE, s1)
+        replace_slot_if_diff(NORMAL_S2, s2)
+        replace_slot_if_diff(WITCH_S2, s2)
+        replace_slot_if_diff(WITCH_S2_INDISCRIMINATE, s2)
+        replace_slot_if_diff(NORMAL_S3, s3)
+        replace_slot_if_diff(WITCH_S3, s3)
+        replace_slot_if_diff(WITCH_S3_INDISCRIMINATE, s3)
     else
-        skillslotreplace("All", WITCH_S1, NORMAL_S1)
-        skillslotreplace("All", WITCH_S1_INDISCRIMINATE, NORMAL_S1)
-        skillslotreplace("All", WITCH_S2, NORMAL_S2)
-        skillslotreplace("All", WITCH_S2_INDISCRIMINATE, NORMAL_S2)
-        skillslotreplace("All", WITCH_S3, NORMAL_S3)
-        skillslotreplace("All", WITCH_S3_INDISCRIMINATE, NORMAL_S3)
+        replace_slot_if_diff(WITCH_S1, NORMAL_S1)
+        replace_slot_if_diff(WITCH_S1_INDISCRIMINATE, NORMAL_S1)
+        replace_slot_if_diff(WITCH_S2, NORMAL_S2)
+        replace_slot_if_diff(WITCH_S2_INDISCRIMINATE, NORMAL_S2)
+        replace_slot_if_diff(WITCH_S3, NORMAL_S3)
+        replace_slot_if_diff(WITCH_S3_INDISCRIMINATE, NORMAL_S3)
     end
     if sherrysyncdefense ~= nil then
         if pcall ~= nil then pcall(sherrysyncdefense) else sherrysyncdefense() end
@@ -450,8 +446,8 @@ function sherry_before_use()
         return
     end
 
-    local s1 = witchization >= 90 and WITCH_S1_INDISCRIMINATE or WITCH_S1
-    local s2 = witchization >= 90 and WITCH_S2_INDISCRIMINATE or WITCH_S2
+    local s1 = witchization >= 100 and WITCH_S1_INDISCRIMINATE or WITCH_S1
+    local s2 = witchization >= 100 and WITCH_S2_INDISCRIMINATE or WITCH_S2
     local s3 = witch_s3_target(witchization)
     if id == NORMAL_S1 or is_witch_s1(id) then
         if id ~= s1 then changeskill(s1) end
@@ -495,24 +491,23 @@ function sherry_skill_use()
         if spent == 10 then scale(1) end
         base(clamp(stack(SELF, MIGHT), 0, 3))
     elseif is_witch_s1(id) then
-        final(clamp(math.floor(stack(SELF, WITCH_FACTOR) / 20), 0, 3))
+        final(clamp(math.floor(stack(SELF, WITCH_FACTOR) / 30), 0, 3))
         base(clamp(stack(SELF, MONSTROUS_MIGHT), 0, 5))
         gain_might(0, 8)
         buff(SELF, "Paralysis", 3, 0, 0)
     elseif is_witch_s2(id) then
-        final(clamp(math.floor(stack(SELF, WITCH_FACTOR) / 20), 0, 3))
-        base(clamp(stack(SELF, MONSTROUS_MIGHT), 0, 6))
+        final(clamp(math.floor(stack(SELF, WITCH_FACTOR) / 30), 0, 3))
+        base(clamp(stack(SELF, MONSTROUS_MIGHT), 0, 5))
         gain_might(0, 7)
         lose_sp(5)
     elseif is_witch_s3(id) then
         if excision_ready() then
-            makeextractcoin()
-            setdata(SELF, D_S3_EXCISION_USED, 1)
+            makeextractcoin()  -- 全部硬币转化成功后由 C# 写入 D_S3_EXCISION_USED
         end
-        final(clamp(math.floor(stack(SELF, WITCH_FACTOR) / 20), 0, 4))
+        final(clamp(math.floor(stack(SELF, WITCH_FACTOR) / 30), 0, 3))
         local spent = consume_might(10, false)
         local spend_power = clamp(math.floor(spent / 5), 0, 2)
-        local might_power = clamp(stack(SELF, MONSTROUS_MIGHT), 0, 10)
+        local might_power = clamp(stack(SELF, MONSTROUS_MIGHT), 0, 6)
         base(spend_power + might_power)
         lose_sp(7)
     elseif id == WITCH_COUNTER then
@@ -584,11 +579,7 @@ end
 
 function sherry_skill3_coin_start()
     local spent = consume_might(10, false)
-    if is_witchized() then
-        final(spent)
-    else
-        final(math.floor(spent / 2))
-    end
+    final(math.floor(spent / 2))
 end
 
 function sherry_skill3_fixed_damage()

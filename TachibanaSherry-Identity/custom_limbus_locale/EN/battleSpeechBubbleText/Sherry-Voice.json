@@ -1,0 +1,57 @@
+{
+  "SherryPlayVoiceNormalS1": {
+    "id": "SherryPlayVoiceNormalS1",
+    "desc": "",
+    "dlg": "嘿咻！"
+  },
+  "SherryPlayVoiceNormalS2": {
+    "id": "SherryPlayVoiceNormalS2",
+    "desc": "",
+    "dlg": "至少也请叫我“小仙子”嘛！"
+  },
+  "SherryPlayVoiceNormalS3Coin1": {
+    "id": "SherryPlayVoiceNormalS3Coin1",
+    "desc": "",
+    "dlg": "嘿！"
+  },
+  "SherryPlayVoiceNormalS3Coin2": {
+    "id": "SherryPlayVoiceNormalS3Coin2",
+    "desc": "",
+    "dlg": "嘿！"
+  },
+  "SherryPlayVoiceNormalS3Coin3": {
+    "id": "SherryPlayVoiceNormalS3Coin3",
+    "desc": "",
+    "dlg": "噢！"
+  },
+  "SherryPlayVoiceNormalCounter": {
+    "id": "SherryPlayVoiceNormalCounter",
+    "desc": "",
+    "dlg": "也就是力气大一点嘛"
+  },
+  "SherryPlayVoiceWitchS3Final": {
+    "id": "SherryPlayVoiceWitchS3Final",
+    "desc": "",
+    "dlg": "呀——！"
+  },
+  "SherryPlayVoiceWitchCounterFinal": {
+    "id": "SherryPlayVoiceWitchCounterFinal",
+    "desc": "",
+    "dlg": "喝啊！"
+  },
+  "SherryPlayVoiceFirstWitch": {
+    "id": "SherryPlayVoiceFirstWitch",
+    "desc": "",
+    "dlg": "大概从那时候起，\n我的心就已经坏掉了吧"
+  },
+  "SherryPlayVoiceStagger": {
+    "id": "SherryPlayVoiceStagger",
+    "desc": "",
+    "dlg": "这下……真的好难受啊"
+  },
+  "SherryPlayVoiceDeath": {
+    "id": "SherryPlayVoiceDeath",
+    "desc": "",
+    "dlg": "我失约了……\n唯独这件事，对不起"
+  }
+}

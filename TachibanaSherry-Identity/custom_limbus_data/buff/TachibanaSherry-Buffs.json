@@ -13,6 +13,9 @@
         {
           "ability": "AtkDamageMultiplierByStack",
           "value": 0.005
+        },
+        {
+          "ability": "ActivateBuffEffectSkin"
         }
       ],
       "categoryKeywordList": [],
@@ -29,6 +32,9 @@
         {
           "ability": "LoseStackOnRoundEnd",
           "value": 1
+        },
+        {
+          "ability": "ActivateBuffEffectCenter"
         }
       ],
       "categoryKeywordList": [],
@@ -54,6 +60,9 @@
         {
           "ability": "OverwriteAtkResistResultIfHigher",
           "value": 0.5
+        },
+        {
+          "ability": "ActivateBuffEffectBack"
         }
       ],
       "categoryKeywordList": []
@@ -105,12 +114,7 @@
       "destroyableOnZero": false,
       "destroyableOnZeroTurn": false,
       "destroyableOnBothZero": true,
-      "list": [
-        {
-          "ability": "AtkDamageMultiplierByStack",
-          "value": 0.04
-        }
-      ],
+      "list": [],
       "categoryKeywordList": [
         "SIN",
         "CHARGE"

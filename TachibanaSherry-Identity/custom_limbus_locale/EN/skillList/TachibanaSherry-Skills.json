@@ -158,7 +158,7 @@
       {
         "level": 1,
         "name": "痛苦是没有意义的",
-        "desc": "[Witchization-TachibanaSherry]减算硬币技能\n[Witchization-TachibanaSherry]达到90层时，本技能获得[CantIdentify]\n[WhenUse]自身的[WitchFactor]每有20层，使本技能最终威力+1（最多+3）\n[WhenUse]自身每带有1级[MonstrousMight]强度，使本技能基础威力+1（最多+5）\n[WhenUse]使自身获得8层[MonstrousMight]\n[WhenUse]使自身获得3层[Paralysis]",
+        "desc": "[Witchization-TachibanaSherry]减算硬币技能\n[Witchization-TachibanaSherry]达到100层时，本技能获得[CantIdentify]\n[WhenUse]自身的[WitchFactor]每有30层，使本技能最终威力+1（最多+3）\n[WhenUse]自身每带有1级[MonstrousMight]强度，使本技能基础威力+1（最多+5）\n[WhenUse]使自身获得8层[MonstrousMight]\n[WhenUse]使自身获得3层[Paralysis]",
         "rawDesc": "",
         "abName": "",
         "coinlist": [
@@ -189,7 +189,7 @@
       {
         "level": 1,
         "name": "悲伤是这样表达的吧",
-        "desc": "[Witchization-TachibanaSherry]减算硬币技能\n[Witchization-TachibanaSherry]达到90层时，本技能获得[CantIdentify]\n[WhenUse]自身的[WitchFactor]每有20层，使本技能最终威力+1（最多+3）\n[WhenUse]自身每带有1级[MonstrousMight]强度，使本技能基础威力+1（最多+6）\n[WhenUse]使自身获得7层[MonstrousMight]\n[WhenUse]使自身失去5点理智值",
+        "desc": "[Witchization-TachibanaSherry]减算硬币技能\n[Witchization-TachibanaSherry]达到100层时，本技能获得[CantIdentify]\n[WhenUse]自身的[WitchFactor]每有30层，使本技能最终威力+1（最多+3）\n[WhenUse]自身每带有1级[MonstrousMight]强度，使本技能基础威力+1（最多+5）\n[WhenUse]使自身获得7层[MonstrousMight]\n[WhenUse]使自身失去5点理智值",
         "rawDesc": "",
         "abName": "",
         "coinlist": [
@@ -228,7 +228,7 @@
       {
         "level": 1,
         "name": "我果然是个怪物",
-        "desc": "[Witchization-TachibanaSherry]减算硬币技能\n[Witchization-TachibanaSherry]达到90层时，本技能获得[CantIdentify]\n[WhenUse]若自身的[MonstrousMight]层数不低于15层，且强度不低于10级，则使本技能的所有硬币转化为[ExtractCoin]（每场战斗1次）\n[WhenUse]自身的[WitchFactor]每有20层，使本技能最终威力+1（最多+4）\n[WhenUse]消耗至多10层[MonstrousMight]；每消耗5层，使本技能基础威力+1（最多+2）\n[WhenUse]自身每带有1级[MonstrousMight]强度，使本技能基础威力+1（最多+10）\n[WhenUse]使自身失去7点理智值",
+        "desc": "[Witchization-TachibanaSherry]减算硬币技能\n[Witchization-TachibanaSherry]达到100层时，本技能获得[CantIdentify]\n[WhenUse]若自身的[MonstrousMight]层数不低于15层，且强度不低于10级，则使本技能的所有硬币转化为[ExtractCoin]（每场战斗1次）\n[WhenUse]自身的[WitchFactor]每有30层，使本技能最终威力+1（最多+3）\n[WhenUse]消耗至多10层[MonstrousMight]；每消耗5层，使本技能基础威力+1（最多+2）\n[WhenUse]自身每带有1级[MonstrousMight]强度，使本技能基础威力+1（最多+6）\n[WhenUse]使自身失去7点理智值",
         "rawDesc": "",
         "abName": "",
         "coinlist": [
@@ -251,7 +251,7 @@
           {
             "coindescs": [
               {
-                "desc": "[SuperCoin]\n[OnStartCoin]消耗至多10层[MonstrousMight]，使最终威力+（消耗的[MonstrousMight]层数）",
+                "desc": "[SuperCoin]\n[OnStartCoin]消耗至多10层[MonstrousMight]，使最终威力+（消耗的[MonstrousMight]层数/2）",
                 "summary": ""
               },
               {
@@ -310,7 +310,7 @@
       {
         "level": 1,
         "name": "痛苦是没有意义的",
-        "desc": "[Witchization-TachibanaSherry]减算硬币技能、[CantIdentify]版本\n[CantIdentify]\n[WhenUse]自身的[WitchFactor]每有20层，使本技能最终威力+1（最多+3）\n[WhenUse]自身每带有1级[MonstrousMight]强度，使本技能基础威力+1（最多+5）\n[WhenUse]使自身获得8层[MonstrousMight]\n[WhenUse]使自身获得3层[Paralysis]",
+        "desc": "[Witchization-TachibanaSherry]减算硬币技能、[CantIdentify]版本\n[CantIdentify]\n[WhenUse]自身的[WitchFactor]每有30层，使本技能最终威力+1（最多+3）\n[WhenUse]自身每带有1级[MonstrousMight]强度，使本技能基础威力+1（最多+5）\n[WhenUse]使自身获得8层[MonstrousMight]\n[WhenUse]使自身获得3层[Paralysis]",
         "rawDesc": "",
         "abName": "",
         "coinlist": [
@@ -341,7 +341,7 @@
       {
         "level": 1,
         "name": "悲伤是这样表达的吧",
-        "desc": "[Witchization-TachibanaSherry]减算硬币技能、[CantIdentify]版本\n[CantIdentify]\n[WhenUse]自身的[WitchFactor]每有20层，使本技能最终威力+1（最多+3）\n[WhenUse]自身每带有1级[MonstrousMight]强度，使本技能基础威力+1（最多+6）\n[WhenUse]使自身获得7层[MonstrousMight]\n[WhenUse]使自身失去5点理智值",
+        "desc": "[Witchization-TachibanaSherry]减算硬币技能、[CantIdentify]版本\n[CantIdentify]\n[WhenUse]自身的[WitchFactor]每有30层，使本技能最终威力+1（最多+3）\n[WhenUse]自身每带有1级[MonstrousMight]强度，使本技能基础威力+1（最多+5）\n[WhenUse]使自身获得7层[MonstrousMight]\n[WhenUse]使自身失去5点理智值",
         "rawDesc": "",
         "abName": "",
         "coinlist": [
@@ -380,7 +380,7 @@
       {
         "level": 1,
         "name": "我果然是个怪物",
-        "desc": "[Witchization-TachibanaSherry]减算硬币技能、[CantIdentify]版本\n[CantIdentify]\n[WhenUse]若自身的[MonstrousMight]层数不低于15层，且强度不低于10级，则使本技能的所有硬币转化为[ExtractCoin]（每场战斗1次）\n[WhenUse]自身的[WitchFactor]每有20层，使本技能最终威力+1（最多+4）\n[WhenUse]消耗至多10层[MonstrousMight]；每消耗5层，使本技能基础威力+1（最多+2）\n[WhenUse]自身每带有1级[MonstrousMight]强度，使本技能基础威力+1（最多+10）\n[WhenUse]使自身失去7点理智值",
+        "desc": "[Witchization-TachibanaSherry]减算硬币技能、[CantIdentify]版本\n[CantIdentify]\n[WhenUse]若自身的[MonstrousMight]层数不低于15层，且强度不低于10级，则使本技能的所有硬币转化为[ExtractCoin]（每场战斗1次）\n[WhenUse]自身的[WitchFactor]每有30层，使本技能最终威力+1（最多+3）\n[WhenUse]消耗至多10层[MonstrousMight]；每消耗5层，使本技能基础威力+1（最多+2）\n[WhenUse]自身每带有1级[MonstrousMight]强度，使本技能基础威力+1（最多+6）\n[WhenUse]使自身失去7点理智值",
         "rawDesc": "",
         "abName": "",
         "coinlist": [
@@ -403,7 +403,7 @@
           {
             "coindescs": [
               {
-                "desc": "[SuperCoin]\n[OnStartCoin]消耗至多10层[MonstrousMight]，使最终威力+（消耗的[MonstrousMight]层数）",
+                "desc": "[SuperCoin]\n[OnStartCoin]消耗至多10层[MonstrousMight]，使最终威力+（消耗的[MonstrousMight]层数/2）",
                 "summary": ""
               },
               {
@@ -466,7 +466,7 @@
       {
         "level": 1,
         "name": "我果然是个怪物",
-        "desc": "[Witchization-TachibanaSherry]减算硬币技能\n[WhenUse]若自身的[MonstrousMight]层数不低于15层，且强度不低于10级，则使本技能的所有硬币转化为[ExtractCoin]（每场战斗1次）\n[WhenUse]自身的[WitchFactor]每有20层，使本技能最终威力+1（最多+4）\n[WhenUse]消耗至多10层[MonstrousMight]；每消耗5层，使本技能基础威力+1（最多+2）\n[WhenUse]自身每带有1级[MonstrousMight]强度，使本技能基础威力+1（最多+10）\n[WhenUse]使自身失去7点理智值",
+        "desc": "[Witchization-TachibanaSherry]减算硬币技能\n[WhenUse]若自身的[MonstrousMight]层数不低于15层，且强度不低于10级，则使本技能的所有硬币转化为[ExtractCoin]（每场战斗1次）\n[WhenUse]自身的[WitchFactor]每有30层，使本技能最终威力+1（最多+3）\n[WhenUse]消耗至多10层[MonstrousMight]；每消耗5层，使本技能基础威力+1（最多+2）\n[WhenUse]自身每带有1级[MonstrousMight]强度，使本技能基础威力+1（最多+6）\n[WhenUse]使自身失去7点理智值",
         "rawDesc": "",
         "abName": "",
         "coinlist": [
@@ -489,7 +489,7 @@
           {
             "coindescs": [
               {
-                "desc": "[SuperCoin]\n[OnStartCoin]消耗至多10层[MonstrousMight]，使最终威力+（消耗的[MonstrousMight]层数）",
+                "desc": "[SuperCoin]\n[OnStartCoin]消耗至多10层[MonstrousMight]，使最终威力+（消耗的[MonstrousMight]层数/2）",
                 "summary": ""
               },
               {

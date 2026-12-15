@@ -35,9 +35,6 @@
             },
             {
               "scriptName": "Modular/TIMING:OnVisualUse/LUA:tachibana_sherry/LUAMAIN:sherry_voice_skill_start"
-            },
-            {
-              "scriptName": "Modular/TIMING:EndSkill/LUA:tachibana_sherry/LUAMAIN:sherry_end_skill"
             }
           ],
           "coinList": [
@@ -117,9 +114,6 @@
             },
             {
               "scriptName": "Modular/TIMING:OnVisualUse/LUA:tachibana_sherry/LUAMAIN:sherry_voice_skill_start"
-            },
-            {
-              "scriptName": "Modular/TIMING:EndSkill/LUA:tachibana_sherry/LUAMAIN:sherry_end_skill"
             }
           ],
           "coinList": [
@@ -212,9 +206,6 @@
             },
             {
               "scriptName": "Modular/TIMING:OnVisualUse/LUA:tachibana_sherry/LUAMAIN:sherry_voice_skill_start"
-            },
-            {
-              "scriptName": "Modular/TIMING:EndSkill/LUA:tachibana_sherry/LUAMAIN:sherry_end_skill"
             },
             {
               "scriptName": "Modular/TIMING:StartVisualGiveDamage/sherrycoinvoice(coin)"
@@ -319,9 +310,6 @@
             },
             {
               "scriptName": "Modular/TIMING:OnVisualUse/LUA:tachibana_sherry/LUAMAIN:sherry_voice_skill_start"
-            },
-            {
-              "scriptName": "Modular/TIMING:EndSkill/LUA:tachibana_sherry/LUAMAIN:sherry_end_skill"
             }
           ],
           "coinList": [
@@ -388,7 +376,7 @@
           "targetNum": 1,
           "range": 6.5,
           "defaultValue": 10,
-          "skillLevelCorrection": 5,
+          "skillLevelCorrection": 4,
           "abilityScriptList": [
             {
               "scriptName": "Modular/TIMING:StartVisualSkillUse/sherryaudio()"
@@ -401,9 +389,6 @@
             },
             {
               "scriptName": "Modular/TIMING:WhenUse/LUA:tachibana_sherry/LUAMAIN:sherry_skill_use"
-            },
-            {
-              "scriptName": "Modular/TIMING:EndSkill/LUA:tachibana_sherry/LUAMAIN:sherry_end_skill"
             }
           ],
           "coinList": [
@@ -464,7 +449,7 @@
           "targetNum": 1,
           "range": 6.5,
           "defaultValue": 16,
-          "skillLevelCorrection": 5,
+          "skillLevelCorrection": 4,
           "abilityScriptList": [
             {
               "scriptName": "Modular/TIMING:StartVisualSkillUse/sherryaudio()"
@@ -477,9 +462,6 @@
             },
             {
               "scriptName": "Modular/TIMING:WhenUse/LUA:tachibana_sherry/LUAMAIN:sherry_skill_use"
-            },
-            {
-              "scriptName": "Modular/TIMING:EndSkill/LUA:tachibana_sherry/LUAMAIN:sherry_end_skill"
             }
           ],
           "coinList": [
@@ -561,16 +543,13 @@
               "scriptName": "Modular/TIMING:WhenUse/LUA:tachibana_sherry/LUAMAIN:sherry_skill_use"
             },
             {
-              "scriptName": "Modular/TIMING:EndSkill/LUA:tachibana_sherry/LUAMAIN:sherry_end_skill"
-            },
-            {
               "scriptName": "Modular/TIMING:StartVisualGiveDamage/sherrycoinvoice(coin)"
             }
           ],
           "coinList": [
             {
               "operatorType": "SUB",
-              "scale": 8,
+              "scale": 6,
               "actionIndex": 1,
               "grade": 2,
               "color": "GREY",
@@ -592,7 +571,7 @@
             },
             {
               "operatorType": "SUB",
-              "scale": 8,
+              "scale": 6,
               "actionIndex": 2,
               "grade": 2,
               "color": "GREY",
@@ -607,7 +586,7 @@
             },
             {
               "operatorType": "SUB",
-              "scale": 8,
+              "scale": 6,
               "actionIndex": 3,
               "grade": 2,
               "color": "GREY",
@@ -647,7 +626,7 @@
           "targetNum": 1,
           "range": 6.5,
           "defaultValue": 12,
-          "skillLevelCorrection": 5,
+          "skillLevelCorrection": 4,
           "abilityScriptList": [
             {
               "scriptName": "Modular/TIMING:StartVisualSkillUse/sherryaudio()"
@@ -666,9 +645,6 @@
             },
             {
               "scriptName": "Modular/TIMING:WhenUse/LUA:tachibana_sherry/LUAMAIN:sherry_skill_use"
-            },
-            {
-              "scriptName": "Modular/TIMING:EndSkill/LUA:tachibana_sherry/LUAMAIN:sherry_end_skill"
             },
             {
               "scriptName": "Modular/TIMING:StartVisualGiveDamage/sherrycoinvoice(coin)"
@@ -737,7 +713,7 @@
           "targetNum": 1,
           "range": 6.5,
           "defaultValue": 10,
-          "skillLevelCorrection": 5,
+          "skillLevelCorrection": 4,
           "abilityScriptList": [
             {
               "scriptName": "Modular/TIMING:StartVisualSkillUse/sherryaudio()"
@@ -750,9 +726,6 @@
             },
             {
               "scriptName": "Modular/TIMING:WhenUse/LUA:tachibana_sherry/LUAMAIN:sherry_skill_use"
-            },
-            {
-              "scriptName": "Modular/TIMING:EndSkill/LUA:tachibana_sherry/LUAMAIN:sherry_end_skill"
             },
             {
               "scriptName": "HiddenSkill"
@@ -818,7 +791,7 @@
           "targetNum": 1,
           "range": 6.5,
           "defaultValue": 16,
-          "skillLevelCorrection": 5,
+          "skillLevelCorrection": 4,
           "abilityScriptList": [
             {
               "scriptName": "Modular/TIMING:StartVisualSkillUse/sherryaudio()"
@@ -831,9 +804,6 @@
             },
             {
               "scriptName": "Modular/TIMING:WhenUse/LUA:tachibana_sherry/LUAMAIN:sherry_skill_use"
-            },
-            {
-              "scriptName": "Modular/TIMING:EndSkill/LUA:tachibana_sherry/LUAMAIN:sherry_end_skill"
             },
             {
               "scriptName": "HiddenSkill"
@@ -920,9 +890,6 @@
               "scriptName": "Modular/TIMING:WhenUse/LUA:tachibana_sherry/LUAMAIN:sherry_skill_use"
             },
             {
-              "scriptName": "Modular/TIMING:EndSkill/LUA:tachibana_sherry/LUAMAIN:sherry_end_skill"
-            },
-            {
               "scriptName": "HiddenSkill"
             },
             {
@@ -932,7 +899,7 @@
           "coinList": [
             {
               "operatorType": "SUB",
-              "scale": 8,
+              "scale": 6,
               "actionIndex": 1,
               "grade": 2,
               "color": "GREY",
@@ -954,7 +921,7 @@
             },
             {
               "operatorType": "SUB",
-              "scale": 8,
+              "scale": 6,
               "actionIndex": 2,
               "grade": 2,
               "color": "GREY",
@@ -969,7 +936,7 @@
             },
             {
               "operatorType": "SUB",
-              "scale": 8,
+              "scale": 6,
               "actionIndex": 3,
               "grade": 2,
               "color": "GREY",
@@ -1030,9 +997,6 @@
             },
             {
               "scriptName": "Modular/TIMING:OnVisualUse/LUA:tachibana_sherry/LUAMAIN:sherry_voice_skill_start"
-            },
-            {
-              "scriptName": "Modular/TIMING:EndSkill/LUA:tachibana_sherry/LUAMAIN:sherry_end_skill"
             },
             {
               "scriptName": "HiddenSkill"
@@ -1141,9 +1105,6 @@
               "scriptName": "Modular/TIMING:WhenUse/LUA:tachibana_sherry/LUAMAIN:sherry_skill_use"
             },
             {
-              "scriptName": "Modular/TIMING:EndSkill/LUA:tachibana_sherry/LUAMAIN:sherry_end_skill"
-            },
-            {
               "scriptName": "HiddenSkill"
             },
             {
@@ -1153,7 +1114,7 @@
           "coinList": [
             {
               "operatorType": "SUB",
-              "scale": 8,
+              "scale": 6,
               "actionIndex": 1,
               "grade": 2,
               "color": "GREY",
@@ -1175,7 +1136,7 @@
             },
             {
               "operatorType": "SUB",
-              "scale": 8,
+              "scale": 6,
               "actionIndex": 2,
               "grade": 2,
               "color": "GREY",
@@ -1190,7 +1151,7 @@
             },
             {
               "operatorType": "SUB",
-              "scale": 8,
+              "scale": 6,
               "actionIndex": 3,
               "grade": 2,
               "color": "GREY",
