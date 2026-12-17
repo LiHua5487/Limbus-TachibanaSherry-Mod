@@ -3,7 +3,7 @@
     "a": 0,
     "id": "97601001",
     "name": "大魔女的诅咒",
-    "desc": "满足以下任一条件时，获得[WitchFactor]：\n- 命中时，获得3层\n- 击杀时，获得5层\n- 自身理智值降低时，每降低1点理智值，获得1层\n- 解除混乱状态时，获得10层\n\n回合开始时，满足以下任一条件时，获得[Witchization-TachibanaSherry]（每场战斗最多1次）：\n- 理智值不高于-35\n- 首次陷入混乱\n- [WitchFactor]达到100层\n\n自身首次获得[Witchization-TachibanaSherry]时：\n- 若理智值高于-20，则将理智值设为-20（不会因本效果获得[WitchFactor]）\n- 清除所有混乱条，并解除混乱状态\n- 将自身的[Might]转化为[MonstrousMight]\n\n魔女化状态下，使用减算硬币技能作为基础技能；否则使用加算硬币技能作为基础技能",
+    "desc": "满足以下任一条件时，获得[WitchFactor]：\n- 命中时，获得3层\n- 击杀时，获得5层\n- 自身理智值降低时，每降低1点理智值，获得1层\n- 解除混乱状态时，获得10层\n\n回合开始时，满足以下任一条件时，获得[Witchization-TachibanaSherry]（每场战斗最多1次）：\n- 理智值不高于-35\n- 首次陷入混乱\n- [WitchFactor]达到100层\n\n自身首次获得[Witchization-TachibanaSherry]时：\n- 若理智值高于-20，则将理智值设为-20（不会因本效果获得[WitchFactor]）\n- 清除所有混乱条，并解除混乱状态\n\n回合开始时，若自身处于魔女化状态，则将自身的[Might]转化为[MonstrousMight]，否则将自身的[MonstrousMight]转化为[Might]\n解除魔女化时，恢复至20点理智值\n魔女化状态下，使用减算硬币技能作为基础技能；否则使用加算硬币技能作为基础技能",
     "summary": "获得魔女因子，并在满足条件时进入魔女化"
   },
   "97601002": {

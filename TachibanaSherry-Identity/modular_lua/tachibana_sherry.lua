@@ -104,14 +104,14 @@ local function current_might()
     return MIGHT
 end
 
-local function sync_might_form()
-    if is_witchized() then return end
-    local mm_potency = stack(SELF, MONSTROUS_MIGHT)
-    local mm_count = count(SELF, MONSTROUS_MIGHT)
-    if mm_potency > 0 or mm_count > 0 then
-        buff(SELF, MONSTROUS_MIGHT, -mm_potency, -mm_count, 0)
-        buff(SELF, MIGHT, mm_potency, mm_count, 0)
-    end
+local function sync_might_form(witchized)
+    local source = witchized and MIGHT or MONSTROUS_MIGHT
+    local target = witchized and MONSTROUS_MIGHT or MIGHT
+    local potency = stack(SELF, source)
+    local turns = count(SELF, source)
+    if potency == 0 and turns == 0 then return end
+    buff(SELF, source, -potency, -turns, 0)
+    buff(SELF, target, potency, turns, 0)
 end
 
 local function gain_factor(amount)
@@ -147,22 +147,6 @@ local function consume_might(maximum, require_full)
         record_consumption(spent)
     end
     return spent
-end
-
-local function preview_might_spend(keyword, require_full)
-    local available = math.max(count(SELF, keyword), 0)
-    if require_full and available < 10 and stack(SELF, keyword) < 5
-        and data(D_COUNTER_SELF_DAMAGE) == 0 then
-        available = 10
-    end
-    if require_full then return available >= 10 and 10 or 0 end
-    return math.min(available, 10)
-end
-
-local function preview_might_potency(keyword, spent)
-    local potency = math.max(stack(SELF, keyword), 0)
-    local remainder = math.max(data(D_CONSUMED_CHARGE), 0)
-    return potency + math.floor((remainder + math.max(spent, 0)) / 10)
 end
 
 local function excision_ready()
@@ -202,13 +186,6 @@ local function first_witchization()
     end
 
     clear_stagger()
-
-    local might_potency = stack(SELF, MIGHT)
-    local might_count = count(SELF, MIGHT)
-    if might_potency ~= 0 or might_count ~= 0 then
-        buff(SELF, MIGHT, -might_potency, -might_count, 0)
-        buff(SELF, MONSTROUS_MIGHT, might_potency, might_count, 0)
-    end
 
     setdata(SELF, D_FIRST_WITCH_VOICE_PENDING, 1)
 end
@@ -332,8 +309,9 @@ function sherry_round_start()
     local entering_from_first_stagger = data(D_WITCHIZED) == 0
         and data(D_WAS_STAGGERED) == 1
     if should_enter_witchization() then enter_witchization() end
-    sync_might_form()
-    set_sherry_appearance(is_witchized(), false)
+    local witchization = stack(SELF, WITCHIZATION)
+    sync_might_form(witchization > 0)
+    set_sherry_appearance(witchization > 0, false)
 
     if entering_from_first_stagger
         or (data(D_WAS_STAGGERED) == 1 and getunitstate(SELF) ~= 2) then
@@ -347,8 +325,7 @@ function sherry_round_start()
         or count(SELF, MONSTROUS_MIGHT) > 0
     if has_might then buff(SELF, "ParryingResultUp", 1, 0, 0) end
 
-    if is_witchized() then
-        local witchization = stack(SELF, WITCHIZATION)
+    if witchization > 0 then
         lose_sp(clamp(math.floor(witchization / 5), 0, 10))
         local power = clamp(math.floor(witchization / 20), 0, 2)
         if power > 0 then
@@ -371,7 +348,6 @@ local function replace_slot_if_diff(from_id, to_id)
 end
 
 function sherry_after_slots()
-    sync_might_form()
     local witchization = stack(SELF, WITCHIZATION)
     set_sherry_appearance(witchization > 0, false)
     if witchization > 0 then
@@ -431,7 +407,6 @@ end
 
 function sherry_before_use()
     setdata(SELF, D_SKILL_CONSUMED, 0)
-    sync_might_form()
 
     local id = skill_id()
     local witchization = stack(SELF, WITCHIZATION)
@@ -526,11 +501,6 @@ function sherry_skill_use()
     end
 end
 
--- 已迁移至插件侧原生 C# 补丁（SherryExpectedPower.cs），此处仅保留空桩防止旧引用报错。
-function sherry_fake_power() end
-
-function sherry_end_skill() end
-
 function sherry_voice_skill_start()
     local id = skill_id()
     if id == NORMAL_S1 then
@@ -584,11 +554,7 @@ end
 
 function sherry_skill3_fixed_damage()
     local consumed = data(D_SKILL_CONSUMED)
-    if is_witch_s3(skill_id()) then
-        fixed_damage(TARGET, clamp(5 + consumed, 0, 25))
-    else
-        fixed_damage(TARGET, clamp(5 + consumed, 0, 25))
-    end
+    fixed_damage(TARGET, clamp(5 + consumed, 0, 25))
 end
 
 function sherry_gain_five_might()
