@@ -2,77 +2,77 @@
   "sounds": [
     {
       "name": "SherryPlayVoiceNormalS1",
-      "file": "SFX/Sherry/NormalS1.wav",
+      "file": "SFX/Sherry/NormalS1.ogg",
       "stream": false,
       "volume": 1.0,
       "soundType": "Voice"
     },
     {
       "name": "SherryPlayVoiceNormalS2",
-      "file": "SFX/Sherry/NormalS2.wav",
+      "file": "SFX/Sherry/NormalS2.ogg",
       "stream": false,
       "volume": 1.0,
       "soundType": "Voice"
     },
     {
       "name": "SherryPlayVoiceNormalS3Coin1",
-      "file": "SFX/Sherry/NormalS3Coin1.wav",
+      "file": "SFX/Sherry/NormalS3Coin1.ogg",
       "stream": false,
       "volume": 1.0,
       "soundType": "Voice"
     },
     {
       "name": "SherryPlayVoiceNormalS3Coin2",
-      "file": "SFX/Sherry/NormalS3Coin2.wav",
+      "file": "SFX/Sherry/NormalS3Coin2.ogg",
       "stream": false,
       "volume": 1.0,
       "soundType": "Voice"
     },
     {
       "name": "SherryPlayVoiceNormalS3Coin3",
-      "file": "SFX/Sherry/NormalS3Coin3.wav",
+      "file": "SFX/Sherry/NormalS3Coin3.ogg",
       "stream": false,
       "volume": 1.0,
       "soundType": "Voice"
     },
     {
       "name": "SherryPlayVoiceNormalCounter",
-      "file": "SFX/Sherry/NormalCounter.wav",
+      "file": "SFX/Sherry/NormalCounter.ogg",
       "stream": false,
       "volume": 1.0,
       "soundType": "Voice"
     },
     {
       "name": "SherryPlayVoiceWitchS3Final",
-      "file": "SFX/Sherry/WitchS3Final.wav",
+      "file": "SFX/Sherry/WitchS3Final.ogg",
       "stream": false,
       "volume": 1.0,
       "soundType": "Voice"
     },
     {
       "name": "SherryPlayVoiceWitchCounterFinal",
-      "file": "SFX/Sherry/WitchCounterFinal.wav",
+      "file": "SFX/Sherry/WitchCounterFinal.ogg",
       "stream": false,
       "volume": 1.0,
       "soundType": "Voice"
     },
     {
       "name": "SherryPlayVoiceFirstWitch",
-      "file": "SFX/Sherry/FirstWitch.wav",
+      "file": "SFX/Sherry/FirstWitch.ogg",
       "stream": false,
       "volume": 1.0,
       "soundType": "Voice"
     },
     {
       "name": "SherryPlayVoiceStagger",
-      "file": "SFX/Sherry/Stagger.wav",
+      "file": "SFX/Sherry/Stagger.ogg",
       "stream": false,
       "volume": 1.0,
       "soundType": "Voice"
     },
     {
       "name": "SherryPlayVoiceDeath",
-      "file": "SFX/Sherry/Death.wav",
+      "file": "SFX/Sherry/Death.ogg",
       "stream": false,
       "volume": 1.0,
       "soundType": "Voice"
